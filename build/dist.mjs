@@ -16,8 +16,8 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 
-const ICON = 'mahjoffg-mosaic-blue-20261030b';
-const SHIP = ['index.html', 'manifest.webmanifest',
+const ICON = 'mahjoffg-sky-window-20261228a';
+const SHIP = ['index.html', 'manifest.webmanifest', `${ICON}.svg`,
   ...['16', '32', 'apple-180', '192', '512', 'maskable-192', 'maskable-512'].map(s => `${ICON}-${s}.png`)];
 
 rmSync(dist, { recursive: true, force: true });
