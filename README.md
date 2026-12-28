@@ -331,7 +331,8 @@ redeploy a known-good directory.
 
 | deployment | what it is |
 |---|---|
-| `e671fb94` | current — 8×8 pixel sky-window favicon (`mahjoffg-sky-window-20261228a`: SVG + 16/32/apple-180/192/512/maskable-192/maskable-512 opaque PNGs, from `concepts/sky-window/`); differs from `6dd7249c` only in the favicon `<link>` lines, the manifest icons, and the icon files (2026-12-28) |
+| `30117a71` | current — rounded-rectangle 8×8 pixel sky-window favicon (`mahjoffg-sky-window-20261228b`: 21.875% `rx=7/32` rounded corners with crisp internal 8×8 grid, SVG + 16/32/192/512 transparent rounded PNGs + opaque white-ground apple-180/maskable-192/maskable-512, from `concepts/sky-window/`); differs from `e671fb94` only in the favicon `<link>` lines, the manifest icons, and the icon files (2026-12-28) |
+| `e671fb94` | sharp-square 8×8 pixel sky-window favicon (`mahjoffg-sky-window-20261228a`: SVG + 16/32/apple-180/192/512/maskable-192/maskable-512 opaque PNGs, from `concepts/sky-window/`); differs from `6dd7249c` only in the favicon `<link>` lines, the manifest icons, and the icon files (2026-12-28) |
 | `6dd7249c` | the same mosaic favicon with a hand-painted grid (`mahjoffg-mosaic-blue-20261030b-*`, from `concepts/wordmark/grids/20261030b.json`, painted in the playground: 36 inked cells in four tones, 255/156/93/38); differs from `2d7fc4fa` only in the icon file names in `index.html` and the manifest, and the icon files (2026-10-30) |
 | `2d7fc4fa` | blue mosaic wordmark favicon (`mahjoffg-mosaic-blue-20261030a-*`, 16/32/apple-180 + `manifest.webmanifest` with 192/512 any and maskable, all transparent, from `concepts/wordmark/`); differs from `3679514f` only in the favicon `<link>` lines, the new manifest link and the icon files (2026-10-30) |
 | `3679514f` | hand-written m favicon (`mahjoffg-brush-m-20260929a-*`, 16/32/180, from `concepts/brush-m/`); differs from `f8cbe19b` only in the favicon `<link>` lines (2026-09-29) |
@@ -389,13 +390,15 @@ only thing that uses `wordmark-mask.png`).
   Safe to delete, it is rebuilt on demand.
 - `concepts/sky-window/` — generator for the **current** favicon (2026-12-28),
   an 8×8 pixel sky-and-clouds window anchored to `#49A5E8` (`SKY_DEEP`) and
-  `#FFFFFF` (`GROUND`). `node concepts/sky-window/make-favicon.mjs` writes `out/`
-  and checks every output pixel against the 8×8 grid: exact integer cells at
-  every size (2, 4, 18, 24, 64, 13, 36 px) encoded as colour-type 2 opaque
-  PNGs, with a white gallery frame on `apple-180` (18px margin) and maskable
-  corners strictly inside the W3C 80%-diameter safe circle (`r <= 0.40 * size`).
-  The `mahjoffg-sky-window-20261228a*` files in the project root are
-  byte-identical copies of `out/` and are what ships.
+  `#FFFFFF` (`GROUND`), clipped to the repository's `7/32` (21.875%) rounded
+  rectangle (`rx=1.75` in the 8×8 SVG; 16×16 supersampled corner alpha with
+  pixel-exact internal cells on PNGs). `node concepts/sky-window/make-favicon.mjs`
+  writes `out/` and verifies every size (`mahjoffg-sky-window-20261228b*`:
+  transparent rounded `16/32/192/512` plus opaque white-ground `apple-180` and
+  `maskable-192/512` whose corners sit strictly inside the W3C 80%-diameter safe
+  circle). The `mahjoffg-sky-window-20261228b*` files in the project root are
+  byte-identical copies of `out/` and are what ships (the sharp-square
+  `20261228a*` set beside them shipped as `e671fb94`).
 
 - `concepts/wordmark/` — generator for the favicon before it (`6dd7249c`, 2026-10-30), the
   wordmark as a 16×16 mosaic. `make-mosaic.mjs blue` has headless Chrome
